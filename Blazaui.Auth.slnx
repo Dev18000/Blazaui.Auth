@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Blazaui.Auth.Core/Blazaui.Auth.Core.csproj" />
+  <Project Path="Blazaui.Auth.Infrastructure/Blazaui.Auth.Infrastructure.csproj" />
+  <Project Path="Blazaui.Auth.Maui/Blazaui.Auth.Maui.csproj" />
+  <Project Path="Blazaui.Auth.UI/Blazaui.Auth.UI.csproj" />
+  <Project Path="Blazaui.Auth.Web.Server/Blazaui.Auth.Web.Server.csproj" />
+</Solution>

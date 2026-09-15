@@ -1,0 +1,219 @@
+# ============================================================
+# Blazaui.Auth
+# .NET 10 solution:
+#   Blazaui.Auth.Core            (Class Library)
+#   Blazaui.Auth.Infrastructure  (Class Library)
+#   Blazaui.Auth.UI              (Razor Class Library)
+#   Blazaui.Auth.Web.Server      (Blazor Web App, Server)
+#   Blazaui.Auth.Maui            (.NET MAUI Blazor Hybrid)
+# ============================================================
+
+
+# ============================================================
+# IDE / user-specific
+# ============================================================
+
+.vs/
+.idea/
+*.sln.iml
+.vscode/
+!.vscode/extensions.json
+
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+.localhistory/
+.mfractor/
+
+
+# ============================================================
+# Build output
+# ============================================================
+
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+artifacts/
+
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Generated code (Blazor/Razor)
+**/Generated Files/
+*_wpftmp.csproj
+
+
+# ============================================================
+# Logs / temporary files
+# ============================================================
+
+[Ll]og/
+[Ll]ogs/
+
+*.log
+*.tmp
+*.tmp_proj
+*.binlog
+
+~$*
+*~
+
+
+# ============================================================
+# Test results / code coverage
+# ============================================================
+
+[Tt]est[Rr]esult*/
+TestResult.xml
+nunit-*.xml
+
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+
+BenchmarkDotNet.Artifacts/
+
+
+# ============================================================
+# NuGet
+# ============================================================
+
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+
+# ============================================================
+# Publish profiles
+# ============================================================
+
+publish/
+
+*.pubxml
+*.publishproj
+*.azurePubxml
+*.publishsettings
+PublishScripts/
+
+
+# ============================================================
+# Blazaui.Auth.Web.Server
+# ============================================================
+
+# wwwroot files generated at build time (bundled/minified JS-CSS),
+# only relevant if you add a bundler step — leave commented otherwise
+#Blazaui.Auth.Web.Server/wwwroot/
+
+
+# ============================================================
+# Blazaui.Auth.Maui — mobile/desktop packaging
+# ============================================================
+
+AppPackages/
+BundleArtifacts/
+
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+Package.StoreAssociation.xml
+_pkginfo.txt
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# iOS / Mac Catalyst
+*.ipa
+*.dSYM/
+*.mobileprovision
+*.p12
+
+# MAUI generated resource designer
+**/Resources/*.designer.cs
+
+
+# ============================================================
+# EF Core (Infrastructure)
+# ============================================================
+
+# NOTE: migrations themselves are tracked in git on purpose —
+# they must ship with the project. Only ignore local scratch DBs below.
+
+
+# ============================================================
+# Local databases
+# ============================================================
+
+# SQL Server / LocalDB
+*.mdf
+*.ldf
+*.ndf
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+healthchecksdb
+
+
+# ============================================================
+# Secrets / local configuration
+# ============================================================
+
+# appsettings.json and environment-specific variants
+# (appsettings.Production.json etc.) stay in Git.
+# Only local developer overrides are ignored:
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Certificates / private keys
+*.pfx
+*.key
+*.pem
+
+
+# ============================================================
+# Node.js (if frontend tooling is added to Web.Server/UI)
+# ============================================================
+
+node_modules/
+
+
+# ============================================================
+# OS files
+# ============================================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
