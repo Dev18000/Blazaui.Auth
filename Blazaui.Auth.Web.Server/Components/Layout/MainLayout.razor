@@ -1,4 +1,16 @@
 ﻿@inherits LayoutComponentBase
+@using Blazaui.Auth.Core.Contracts
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
+
+<AuthorizeView>
+    <Authorized>
+        <div class="auth-bar">
+            <span>@context.User.FindFirst("displayName")?.Value</span>
+            <button type="button" @onclick="LogoutAsync">Выйти</button>
+        </div>
+    </Authorized>
+</AuthorizeView>
 
 @Body
 
@@ -7,3 +19,11 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+
+@code {
+    private async Task LogoutAsync()
+    {
+        await AuthService.LogoutAsync();
+        Navigation.NavigateTo("/login", forceLoad: true);
+    }
+}

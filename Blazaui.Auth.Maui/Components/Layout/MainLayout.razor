@@ -1,3 +1,14 @@
 ﻿@inherits LayoutComponentBase
+@using Blazaui.Auth.Core.Contracts
+@inject IAuthService AuthService
+
+<AuthorizeView>
+    <Authorized>
+        <div class="auth-bar">
+            <span>@context.User.FindFirst("displayName")?.Value</span>
+            <button type="button" @onclick="AuthService.LogoutAsync">Выйти</button>
+        </div>
+    </Authorized>
+</AuthorizeView>
 
 @Body

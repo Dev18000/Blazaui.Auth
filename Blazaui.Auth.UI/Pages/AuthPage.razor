@@ -1,0 +1,72 @@
+@page "/login"
+@page "/register"
+@using Blazaui.Auth.Core.Contracts
+@inject IAuthService AuthService
+@inject NavigationManager Navigation
+
+<div class="auth-page">
+    <h3>@(_isRegister ? "Регистрация" : "Вход")</h3>
+
+    <EditForm Model="this" OnValidSubmit="SubmitAsync">
+        <div class="field">
+            <label>Email</label>
+            <InputText @bind-Value="_email" />
+        </div>
+
+        @if (_isRegister)
+        {
+            <div class="field">
+                <label>Имя</label>
+                <InputText @bind-Value="_displayName" />
+            </div>
+        }
+
+        <div class="field">
+            <label>Пароль</label>
+            <InputText type="password" @bind-Value="_password" />
+        </div>
+
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <p class="auth-error">@_error</p>
+        }
+
+        <button type="submit">@(_isRegister ? "Зарегистрироваться" : "Войти")</button>
+    </EditForm>
+
+    <button type="button" class="link-button" @onclick="ToggleMode">
+        @(_isRegister ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться")
+    </button>
+</div>
+
+@code {
+    private bool _isRegister;
+    private string _email = string.Empty;
+    private string _password = string.Empty;
+    private string _displayName = string.Empty;
+    private string? _error;
+
+    protected override void OnInitialized()
+    {
+        _isRegister = Navigation.Uri.EndsWith("/register", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void ToggleMode()
+    {
+        _isRegister = !_isRegister;
+        _error = null;
+        Navigation.NavigateTo(_isRegister ? "/register" : "/login");
+    }
+
+    private async Task SubmitAsync()
+    {
+        _error = _isRegister
+            ? await AuthService.RegisterAsync(_email, _password, _displayName)
+            : await AuthService.LoginAsync(_email, _password);
+
+        if (_error is null)
+        {
+            Navigation.NavigateTo("/", forceLoad: AuthService.RequiresReloadAfterSignIn);
+        }
+    }
+}
