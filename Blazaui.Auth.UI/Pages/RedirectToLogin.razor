@@ -3,6 +3,10 @@
 @code {
     protected override void OnInitialized()
     {
-        Navigation.NavigateTo($"/login?returnUrl={Uri.EscapeDataString(Navigation.Uri)}", forceLoad: true);
+        // A path relative to BaseUri, not Navigation.Uri's full absolute URL — AuthPage's
+        // GetReturnUrl() only ever accepts same-app local paths, so handing it an absolute
+        // URL here would just make every return-from-login redirect fall back to "/".
+        var localPath = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+        Navigation.NavigateTo($"/login?returnUrl={Uri.EscapeDataString(localPath)}", forceLoad: true);
     }
 }

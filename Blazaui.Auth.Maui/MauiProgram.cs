@@ -34,8 +34,21 @@ namespace Blazaui.Auth.Maui
 
             builder.Services.AddTransient<JwtAuthHandler>();
 
-            builder.Services.AddHttpClient("AuthClient", client => client.BaseAddress = new Uri(ServerUrl));
-            builder.Services.AddHttpClient("ApiClient", client => client.BaseAddress = new Uri(ServerUrl))
+            // The server now requires X-Requested-With on every state-changing /api call,
+            // including anonymous login/register — a cross-site form can't set a custom
+            // header, so this is the CSRF guard for an ambient-credential client. A bearer
+            // token (added below for ApiClient) isn't ambient, but sending the header from
+            // both clients keeps the requirement uniform for every /api caller.
+            builder.Services.AddHttpClient("AuthClient", client =>
+            {
+                client.BaseAddress = new Uri(ServerUrl);
+                client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+            });
+            builder.Services.AddHttpClient("ApiClient", client =>
+            {
+                client.BaseAddress = new Uri(ServerUrl);
+                client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+            })
                 .AddHttpMessageHandler<JwtAuthHandler>();
 
             builder.Services.AddScoped<IAuthService, MauiAuthService>();

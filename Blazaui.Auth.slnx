@@ -3,5 +3,8 @@
   <Project Path="Blazaui.Auth.Infrastructure/Blazaui.Auth.Infrastructure.csproj" />
   <Project Path="Blazaui.Auth.Maui/Blazaui.Auth.Maui.csproj" />
   <Project Path="Blazaui.Auth.UI/Blazaui.Auth.UI.csproj" />
+  <Project Path="Blazaui.Auth.Wasm/Blazaui.Auth.Wasm.Client/Blazaui.Auth.Wasm.Client.csproj" Id="4d000d0f-8424-4b89-91f4-6a7bbfe970e0" />
+  <Project Path="Blazaui.Auth.Wasm/Blazaui.Auth.Wasm/Blazaui.Auth.Wasm.csproj" Id="489fe16f-5d5a-4c78-b496-913168a5d763" />
   <Project Path="Blazaui.Auth.Web.Server/Blazaui.Auth.Web.Server.csproj" />
+  <Project Path="Blazaui.Auth.Tests/Blazaui.Auth.Tests.csproj" />
 </Solution>

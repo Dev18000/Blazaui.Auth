@@ -1,0 +1,44 @@
+@using Blazaui.Auth.Core.Contracts
+@using Blazaui.Auth.Core.Dtos
+@inject IAuthService AuthService
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+
+<h3>GET api/auth/me</h3>
+
+@switch (_state)
+{
+    case LoadState.Loading:
+        <p>Загрузка...</p>
+        break;
+    case LoadState.Error:
+        <p class="auth-error">Не удалось загрузить данные профиля.</p>
+        break;
+    case LoadState.Loaded:
+        <p>Id: @_me!.Id</p>
+        <p>Email: @_me.Email</p>
+        <p>DisplayName: @_me.DisplayName</p>
+        break;
+}
+
+@code {
+    private enum LoadState { Loading, Loaded, Error }
+
+    private LoadState _state = LoadState.Loading;
+    private MeResponse? _me;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Blazor Server prerenders this before the circuit (and JS interop) is live;
+        // waiting for firstRender keeps WebAuthService.GetMeAsync() from throwing there.
+        // MAUI/Wasm don't need the wait, but running it unconditionally here keeps this
+        // component the same for all three hosts.
+        if (!firstRender) return;
+
+        _me = await AuthService.GetMeAsync();
+        _state = _me is null ? LoadState.Error : LoadState.Loaded;
+        StateHasChanged();
+    }
+}

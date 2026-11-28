@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["Blazaui.Auth.Wasm.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet />
+</head>
+
+<body>
+    @* Prerendering runs on the server, which has no Identity or Data Protection keys to read
+       the Identity cookie with even if the browser sent it — and a server-side HttpClient
+       wouldn't carry that cookie to api/auth/me anyway. Prerendering would always resolve
+       to anonymous, so disabling it avoids the auth state flashing anonymous before WASM
+       takes over with the real answer. *@
+    <Routes @rendermode="new InteractiveWebAssemblyRenderMode(prerender: false)" />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

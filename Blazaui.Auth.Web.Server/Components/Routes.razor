@@ -1,8 +1,15 @@
 ﻿<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(Blazaui.Auth.UI.Pages.AuthPage).Assembly }" NotFoundPage="typeof(Pages.NotFound)">
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
-            <NotAuthorized>
-                <Blazaui.Auth.UI.Pages.RedirectToLogin />
+            <NotAuthorized Context="authContext">
+                @if (authContext.User.Identity?.IsAuthenticated == true)
+                {
+                    <Blazaui.Auth.UI.Pages.AccessDenied />
+                }
+                else
+                {
+                    <Blazaui.Auth.UI.Pages.RedirectToLogin />
+                }
             </NotAuthorized>
         </AuthorizeRouteView>
         <FocusOnNavigate RouteData="routeData" Selector="h1" />

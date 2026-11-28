@@ -24,10 +24,16 @@ public class JwtAuthHandler : DelegatingHandler
 
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
-            // The server expired or revoked the token — sign ourselves out here
-            // instead of leaving the UI stuck showing "authorized" while every call fails.
-            SecureStorage.Default.Remove("jwt_token");
-            _authProvider.NotifyTokenChanged(null);
+            // Only clear the token if it still matches what this request sent: a login
+            // that ran concurrently with this request may have already stored a newer
+            // token by the time this 401 comes back, and clearing that one would sign
+            // the user back out right after they just signed in.
+            var current = await SecureStorage.Default.GetAsync("jwt_token");
+            if (!string.IsNullOrEmpty(token) && token == current)
+            {
+                SecureStorage.Default.Remove("jwt_token");
+                _authProvider.NotifyTokenChanged(null);
+            }
         }
 
         return response;

@@ -1,0 +1,19 @@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        <Blazaui.Auth.UI.Pages.HomeContent />
+    </Authorized>
+    <NotAuthorized Context="authContext">
+        @if (authContext.User.Identity?.IsAuthenticated == true)
+        {
+            <Blazaui.Auth.UI.Pages.AccessDenied />
+        }
+        else
+        {
+            <Blazaui.Auth.UI.Pages.RedirectToLogin />
+        }
+    </NotAuthorized>
+</AuthorizeView>

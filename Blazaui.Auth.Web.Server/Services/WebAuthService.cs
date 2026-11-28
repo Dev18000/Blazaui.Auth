@@ -1,4 +1,5 @@
 using Blazaui.Auth.Core.Contracts;
+using Blazaui.Auth.Core.Dtos;
 using Microsoft.JSInterop;
 
 namespace Blazaui.Auth.Web.Server.Services;
@@ -18,11 +19,59 @@ public class WebAuthService : IAuthService
     // browser itself receives and stores the Set-Cookie response header — a request
     // made from the server would never reach the user's browser cookie jar.
     public Task<string?> LoginAsync(string email, string password) =>
-        _js.InvokeAsync<string?>("blazauiAuth.auth", "/api/auth/login", new { email, password }).AsTask();
+        SendAsync("/api/auth/login?useCookies=true", new { email, password });
 
     public Task<string?> RegisterAsync(string email, string password, string? displayName) =>
-        _js.InvokeAsync<string?>("blazauiAuth.auth", "/api/auth/register", new { email, password, displayName }).AsTask();
+        SendAsync("/api/auth/register?useCookies=true", new { email, password, displayName });
 
-    public async Task LogoutAsync() =>
-        await _js.InvokeVoidAsync("blazauiAuth.auth", "/api/auth/logout", new { });
+    public async Task<bool> LogoutAsync()
+    {
+        try
+        {
+            return await _js.InvokeAsync<bool>("blazauiAuth.logout", "/api/auth/logout");
+        }
+        catch (JSException)
+        {
+            return false;
+        }
+        catch (JSDisconnectedException)
+        {
+            // The circuit is gone — there's no UI left to update either way.
+            return false;
+        }
+    }
+
+    // Same reasoning as above: a server-side HttpClient wouldn't carry the browser's
+    // cookie at all, so this goes through fetch too.
+    public async Task<MeResponse?> GetMeAsync()
+    {
+        try
+        {
+            return await _js.InvokeAsync<MeResponse?>("blazauiAuth.getJson", "/api/auth/me");
+        }
+        catch (JSException)
+        {
+            return null;
+        }
+        catch (JSDisconnectedException)
+        {
+            return null;
+        }
+    }
+
+    private async Task<string?> SendAsync(string url, object payload)
+    {
+        try
+        {
+            return await _js.InvokeAsync<string?>("blazauiAuth.auth", url, payload);
+        }
+        catch (JSException)
+        {
+            return "Сервер недоступен. Попробуйте позже.";
+        }
+        catch (JSDisconnectedException)
+        {
+            return "Сервер недоступен. Попробуйте позже.";
+        }
+    }
 }

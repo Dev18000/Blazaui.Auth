@@ -1,0 +1,71 @@
+@host = https://localhost:7058
+@email = httptest@test.local
+@password = Passw0rd1
+
+### 1. Register without useCookies — Token present, no Set-Cookie (MAUI/Wasm path)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "displayName": "HttpTest"
+}
+
+### 2. Login with useCookies=true — Set-Cookie present, Token is null (Web path)
+# @name loginCookie
+POST {{host}}/api/auth/login?useCookies=true
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 3. Login without useCookies — Token present, no Set-Cookie (MAUI/Wasm path)
+# @name loginToken
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### 4. GET api/auth/me, no credentials at all — expect a clean 401 (not a 302 to /login)
+GET {{host}}/api/auth/me
+
+### 5. GET api/auth/me with a Bearer token (MAUI path) — expect 200
+# Paste the "token" value from request 3's response below.
+GET {{host}}/api/auth/me
+Authorization: Bearer {{loginToken.response.body.token}}
+
+### 6. GET api/auth/me with the Identity cookie (Web/Wasm path) — expect 200
+# Most .http clients carry cookies from request 2 automatically within the same session;
+# if not, copy the Set-Cookie value from request 2 into a Cookie header here.
+GET {{host}}/api/auth/me
+
+### 7. POST logout, cookie-authenticated, WITHOUT X-Requested-With — expect 400 (CSRF guard)
+POST {{host}}/api/auth/logout
+
+### 8. POST logout, cookie-authenticated, WITH X-Requested-With — expect 200
+POST {{host}}/api/auth/logout
+X-Requested-With: XMLHttpRequest
+
+### 9. Five wrong passwords in a row — the 5th response should report a lockout, not a wrong-password error
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "WrongPass1"
+}
+
+### 10. Same as #9 — repeat four more times with WrongPass2..WrongPass4, then once more
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "WrongPass5"
+}

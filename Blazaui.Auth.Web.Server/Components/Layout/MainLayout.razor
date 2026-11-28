@@ -8,6 +8,10 @@
         <div class="auth-bar">
             <span>@context.User.FindFirst("displayName")?.Value</span>
             <button type="button" @onclick="LogoutAsync">Выйти</button>
+            @if (_logoutError is not null)
+            {
+                <span class="auth-error">@_logoutError</span>
+            }
         </div>
     </Authorized>
 </AuthorizeView>
@@ -21,9 +25,20 @@
 </div>
 
 @code {
+    private string? _logoutError;
+
     private async Task LogoutAsync()
     {
-        await AuthService.LogoutAsync();
-        Navigation.NavigateTo("/login", forceLoad: true);
+        // A false result means the server-side sign-out isn't confirmed (network error,
+        // unexpected failure) — stay put rather than navigating to /login while the
+        // cookie might still be valid, which would just bounce back to "/" anyway.
+        if (await AuthService.LogoutAsync())
+        {
+            Navigation.NavigateTo("/login", forceLoad: true);
+        }
+        else
+        {
+            _logoutError = "Не удалось выйти. Проверьте соединение и попробуйте ещё раз.";
+        }
     }
 }

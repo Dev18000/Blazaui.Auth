@@ -6,9 +6,24 @@
     <Authorized>
         <div class="auth-bar">
             <span>@context.User.FindFirst("displayName")?.Value</span>
-            <button type="button" @onclick="AuthService.LogoutAsync">Выйти</button>
+            <button type="button" @onclick="LogoutAsync">Выйти</button>
+            @if (_logoutError is not null)
+            {
+                <span class="auth-error">@_logoutError</span>
+            }
         </div>
     </Authorized>
 </AuthorizeView>
 
 @Body
+
+@code {
+    private string? _logoutError;
+
+    private async Task LogoutAsync()
+    {
+        _logoutError = await AuthService.LogoutAsync()
+            ? null
+            : "Не удалось выйти. Проверьте соединение и попробуйте ещё раз.";
+    }
+}

@@ -1,0 +1,10 @@
+<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(Blazaui.Auth.UI.Pages.AuthPage).Assembly }" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        @* No [Authorize] attribute on any page here on purpose: this host has no
+           server-side identity, so route protection is per-page via <AuthorizeView>
+           (see Home.razor) instead of AuthorizeRouteView — that keeps ASP.NET Core's
+           endpoint routing from ever requiring a server-side auth pipeline. *@
+        <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>
